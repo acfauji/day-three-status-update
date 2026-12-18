@@ -7,6 +7,7 @@ characters of non-blank UTF-8 text, so the line stays short.
 """
 
 from pathlib import Path
+import os
 
 LINE = (
     "Day 3 of the five-minute task: not stuck anymore, "
@@ -14,8 +15,13 @@ LINE = (
 )
 
 
+def entry_path() -> Path:
+    """Where the line goes: /output on the grader, OUTPUT_DIR when run locally."""
+    return Path(os.environ.get("OUTPUT_DIR", "/output")) / "entry.txt"
+
+
 def main() -> None:
-    out = Path("/output/entry.txt")
+    out = entry_path()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
 
