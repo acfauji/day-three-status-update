@@ -14,6 +14,8 @@ LINE = (
     "I've moved in and put up shelves."
 )
 
+MAX_CHARS = 160
+
 
 def entry_path() -> Path:
     """Where the line goes: /output on the grader, OUTPUT_DIR when run locally."""
@@ -21,9 +23,12 @@ def entry_path() -> Path:
 
 
 def main() -> None:
+    text = LINE.strip()
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise SystemExit(f"entry line is {len(text)} chars, outside 1-{MAX_CHARS}")
     out = entry_path()
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE, encoding="utf-8")
+    out.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
